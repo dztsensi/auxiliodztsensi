@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Auxílio Dzt</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: black;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: white;
+      overflow: hidden;
+    }
+    .container {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      background: rgba(255, 0, 0, 0.1);
+      padding: 40px;
+      border-radius: 15px;
+      box-shadow: 0 0 15px red;
+    }
+    input[type="password"] {
+      padding: 10px;
+      width: 80%;
+      border: none;
+      border-radius: 5px;
+      margin-bottom: 20px;
+    }
+    button {
+      padding: 10px 20px;
+      background: red;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    .painel {
+      display: none;
+    }
+    .painel .config {
+      background-color: #1c1c1c;
+      border: 1px solid red;
+      padding: 20px;
+      border-radius: 10px;
+      margin: 10px auto;
+      width: 90%;
+      max-width: 400px;
+    }
+    .painel label {
+      display: block;
+      margin: 10px 0;
+      font-weight: bold;
+    }
+    .painel input[type="checkbox"] {
+      margin-right: 10px;
+    }
+    .painel input[type="range"] {
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+  <div class="container" id="loginContainer">
+    <h1>Auxílio Dzt</h1>
+    <input type="password" id="keyInput" placeholder="Digite sua key" />
+    <br>
+    <button onclick="verificarKey()">Entrar</button>
+  </div>
+
+  <div class="painel" id="painelContainer">
+    <h2>Auxílio Dzt</h2>
+    <div class="config">
+      <h3>⚙️ Sistema Avançado</h3>
+      <label><input type="checkbox"> 120 FPS</label>
+      <label><input type="checkbox"> No Recoil</label>
+    </div>
+    <div class="config">
+      <h3>🎯 Ajustes de Mira</h3>
+      <label><input type="checkbox"> Aimbot 90%</label>
+      <label><input type="checkbox"> Head Trick</label>
+      <label><input type="checkbox"> Neural Aim</label>
+      <label>FOV <input type="range" min="0" max="100" value="50" oninput="this.nextElementSibling.innerText = this.value"> <span>50</span></label>
+    </div>
+  </div>
+
+  <script>
+    const keyCorreta = "DZTOP2025";
+
+    function verificarKey() {
+      const inputKey = document.getElementById('keyInput').value;
+      if (inputKey === keyCorreta) {
+        document.getElementById('loginContainer').style.display = 'none';
+        document.getElementById('painelContainer').style.display = 'block';
+      } else {
+        alert('Key incorreta. Tente novamente.');
+      }
+    }
+  </script>
+</body>
+</html>
